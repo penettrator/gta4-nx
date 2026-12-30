@@ -514,7 +514,28 @@ int main(int argc, char** argv) {
 #endif
   );
 #endif
-  rt.SetCommandLine("\"C:\\GTAIV.exe\" -norestrictions -nomemrestrict -novblank");
+  std::string cmdline = "\"C:\\GTAIV.exe\" -norestrictions -nomemrestrict -novblank";
+  {
+    std::ifstream cmd_file(game_dir + "/commandline.txt");
+    std::string line;
+    while (std::getline(cmd_file, line)) {
+      while (!line.empty() && (line.back() == '\r' || line.back() == '\n' || line.back() == ' ' || line.back() == '\t')) {
+        line.pop_back();
+      }
+      size_t start = 0;
+      while (start < line.size() && (line[start] == ' ' || line[start] == '\t')) ++start;
+      if (start >= line.size() || line[start] == '#') continue;
+      const std::string arg = line.substr(start);
+      // Guard against -availablevidmem signed 32-bit overflow in GTA IV streaming.
+      if (arg.find("-availablevidmem") != std::string::npos) continue;
+      if (cmdline.find(arg) == std::string::npos) {
+        cmdline.push_back(' ');
+        cmdline.append(arg);
+      }
+    }
+  }
+  std::fprintf(stderr, "[pc2nx_gta4] cmdline=%s\n", cmdline.c_str());
+  rt.SetCommandLine(cmdline);
   rt.Windows().SetHeadless(headless);
 
   pc2nx::win32::GlobalQuickMenu().LoadConfig(

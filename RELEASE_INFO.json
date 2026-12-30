@@ -5,8 +5,8 @@
   "recompiler": "https://github.com/kkozhelin/pc2nx",
   "assets": {
     "GTAIV-NX.zip": {
-      "size": 29279689,
-      "sha256": "3452a0220df6cf908cefc74d6992e3512868728e838a3c0932072593b4fb806c"
+      "size": 29281013,
+      "sha256": "f0916dfc6c094b766573b9996c06c6a36adb97e42a309fc931bdb34c00e4024b"
     },
     "GTAIV-Switch-forwarder.nsp": {
       "size": 293592,
