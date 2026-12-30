@@ -13,7 +13,7 @@ git -c safe.directory=/loader -C /loader archive 9853bd9167d5a7f0c5fdf935864245c
 git -c safe.directory=/packer -C /packer archive 745b16ecfc9ce055743067d200572204cb2aac6c |
   tar -x --one-top-level=packer
 
-export TITLE_ID=01475441344e5800
+export TITLE_ID=01475441344e5801
 export NRO_PATH=sdmc:/switch/pc2nx_gta4/pc2nx_gta4.nro
 mkdir control exefs romfs
 
