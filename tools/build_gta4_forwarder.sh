@@ -18,6 +18,7 @@ export NRO_PATH=sdmc:/switch/pc2nx_gta4/pc2nx_gta4.nro
 mkdir control exefs romfs
 
 cp "$repo/build/games/gta4/forwarder/icon_256.jpg" control/icon_AmericanEnglish.dat
+cp "$repo/build/games/gta4/forwarder/icon_256.jpg" control/icon_Russian.dat
 
 python3 - "$repo/build/switch-a64/games/gta4/pc2nx_gta4_dk.nro" <<'PY'
 import json
@@ -45,6 +46,7 @@ for i in range(16):
     nacp[base + 0x200:base + 0x300] = author.ljust(0x100, b"\x00")
 
 nacp[0x3025] = 0  # StartupUserAccount: None
+struct.pack_into("<I", nacp, 0x302C, 0x00000201)  # AmericanEnglish (bit 0) + Russian (bit 9)
 nacp[0x3034] = 0  # Screenshot: Allow
 nacp[0x3035] = 0  # VideoCapture: Disable
 nacp[0x3080:0x3090] = bytes(16)  # Account and device save-data sizes
