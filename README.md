@@ -82,7 +82,7 @@ python config/opt_gta4_data.py --game-dir "D:/Grand Theft Auto IV" --out-dir "./
 
 | Комбинация | Действие |
 |---|---|
-| **`L + R + Minus (-)`** | Открыть **Quick Menu** (`Upscaler`, `Sharpness`, `Render Scale`, `Shadow Scale`, `Aniso`, `FPS Cap`, `HUD`, `Core Balance`) |
+| **`L + R + Minus (-)`** | Открыть **Quick Menu** (`Upscaler`, `Sharpness`, `Shadow Scale`, `FPS Cap`, `HUD`; остальные параметры — в `pc2nx_menu.ini`) |
 | **`L + R + Plus (+)`** | Чистый выход из игры в `hbmenu` |
 
 Настройки по умолчанию (`SD:/switch/pc2nx_gta4/pc2nx_menu.ini`):

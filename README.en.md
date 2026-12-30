@@ -82,7 +82,7 @@ See also: [docs/INSTALL.en.md](docs/INSTALL.en.md) and [docs/FOURTH_CORE.en.md](
 
 | Chord | Action |
 |---|---|
-| **`L + R + Minus (-)`** | Open **Quick Menu** (`Upscaler`, `Sharpness`, `Render Scale`, `Shadow Scale`, `Aniso`, `FPS Cap`, `HUD`, `Core Balance`) |
+| **`L + R + Minus (-)`** | Open **Quick Menu** (`Upscaler`, `Sharpness`, `Shadow Scale`, `FPS Cap`, `HUD`; additional parameters live in `pc2nx_menu.ini`) |
 | **`L + R + Plus (+)`** | Clean exit back to `hbmenu` |
 
 Default settings (`SD:/switch/pc2nx_gta4/pc2nx_menu.ini`):
