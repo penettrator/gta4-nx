@@ -1,0 +1,4 @@
+-norestrictions
+-nomemrestrict
+-novblank
+-rglLanguage=ru-RU

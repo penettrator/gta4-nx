@@ -1,0 +1,45 @@
+# Build & local outputs
+build/
+out/
+dist/
+*.zip
+*.tar.gz
+*.7z
+
+# Switch binaries & keys (NEVER commit)
+*.nro
+*.nso
+*.nsp
+*.nca
+*.elf
+*.keys
+prod.keys
+title.keys
+
+# Commercial game binaries & assets (NEVER commit)
+*.exe
+*.dll
+*.img
+*.rpf
+*.gxt
+*.bik
+*.wdr
+*.wtd
+*.wft
+*.sco
+*.dat
+*.dkshpack
+*.cache
+*.cache.bak
+SGTA4*
+
+# Logs, screenshots, profiles, IDE
+*.log
+*.csv
+*.bmp
+*.ppm
+*.bin
+.vscode/
+.idea/
+__pycache__/
+*.pyc
