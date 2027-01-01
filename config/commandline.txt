@@ -2,3 +2,10 @@
 -nomemrestrict
 -novblank
 -rglLanguage=ru-RU
+-texturequality 2
+-renderquality 2
+-shadowquality 1
+-shadowdensity 0
+-viewdistance 21
+-detailquality 10
+-definition 1

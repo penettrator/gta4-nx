@@ -1,12 +1,12 @@
 {
   "name": "gta4-nx",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": "penettrator",
   "recompiler": "https://github.com/kkozhelin/pc2nx",
   "assets": {
     "GTAIV-NX.zip": {
-      "size": 29281013,
-      "sha256": "f0916dfc6c094b766573b9996c06c6a36adb97e42a309fc931bdb34c00e4024b"
+      "size": 22188563,
+      "sha256": "3b09228c2b1159a7f6886d21731fe0b4add91244e8b38f589763ced6e565c7d2"
     },
     "GTAIV-Switch-forwarder.nsp": {
       "size": 293592,

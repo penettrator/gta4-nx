@@ -13,23 +13,28 @@ import re
 
 VISUAL_OVERRIDES = {
     "rain.NumberParticles": "4096",
-    "car.lod.distance.high": "12.00",
-    "car.lod.distance.low": "45.00",
-    "ped.lod.distance.high": "8.00",
-    "pedincar.lod.distance.high": "5.00",
-    "imposter.color.blendRange": "30.00",
-    "imposter.shadow.blendRange": "6.00",
-    "imposter.shadow.size1": "128.00",
-    "imposter.shadow.size2": "64.00",
-    "heightReflect.width": "64.00",
-    "heightReflect.height": "128.00",
-    "misc.Multiplier.farClipMultiplier": "1.0",
+    "car.lod.distance.high": "16.00",
+    "car.lod.distance.low": "55.00",
+    "ped.lod.distance.high": "11.00",
+    "pedincar.lod.distance.high": "7.00",
+    "imposter.color.blendRange": "36.00",
+    "imposter.shadow.blendRange": "12.00",
+    "imposter.shadow.size1": "256.00",
+    "imposter.shadow.size2": "128.00",
+    "heightReflect.width": "100.00",
+    "heightReflect.height": "220.00",
+    "misc.Multiplier.farClipMultiplier": "1.10",
     "cam.followvehicle.blur.speed.w": "0.00",
     "cam.followvehicle.blur.cap": "0.00",
-    "misc.DOFBlurMultiplier.HD": "0.0",
-    "misc.HiDof.nearBlur": "0.0",
-    "misc.HiDof.midBlur": "0.0",
-    "misc.HiDof.farBlur": "0.0",
+    "misc.DOFBlurMultiplier.HD": "0.00",
+    "misc.DOFBlurMultiplier.SD": "0.00",
+    "misc.BloomIntensityClamp.HD": "1.50",
+    "misc.BloomIntensityClamp.SD": "1.50",
+    "misc.CrossPMultiplier.MidBlur": "0.00",
+    "misc.CrossPMultiplier.Farblur": "0.00",
+    "misc.HiDof.nearBlur": "0.00",
+    "misc.HiDof.midBlur": "0.00",
+    "misc.HiDof.farBlur": "0.00",
 }
 
 
@@ -52,7 +57,7 @@ def patch_visual_settings(src: pathlib.Path, dst: pathlib.Path) -> int:
     return len(matched)
 
 
-def patch_timecyc(src: pathlib.Path, dst: pathlib.Path, max_far_clip: float = 650.0) -> int:
+def patch_timecyc(src: pathlib.Path, dst: pathlib.Path, max_far_clip: float = 750.0) -> int:
     lines = src.read_bytes().decode("latin1").splitlines(keepends=True)
     changed = 0
     out = []

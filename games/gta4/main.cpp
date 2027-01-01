@@ -31,8 +31,13 @@
 #if defined(__SWITCH__)
 #include <csignal>
 #include <fcntl.h>
+#include <sys/stat.h>
 #include <switch.h>
 #include <unistd.h>
+extern "C" int setenv(const char*, const char*, int);
+#if defined(PC2NX_PGO_GEN)
+extern "C" void __gcov_dump(void);
+#endif
 
 extern "C" {
 alignas(16) u8 __nx_exception_stack[0x2000];
@@ -424,6 +429,11 @@ int main(int argc, char** argv) {
   std::string frame_trace;
 
 #if defined(__SWITCH__)
+#if defined(PC2NX_PGO_GEN)
+  mkdir("/switch/pc2nx_gta4/pgo", 0755);
+  setenv("GCOV_PREFIX", "/switch/pc2nx_gta4/pgo", 1);
+  setenv("GCOV_PREFIX_STRIP", "4", 1);
+#endif
   appletSetCpuBoostMode(ApmCpuBoostMode_FastLoad);
   if (appletGetOperationMode() == AppletOperationMode_Console) {
     if (!std::ifstream("sdmc:/switch/pc2nx_gta4/720p.flag").good()) {
@@ -437,7 +447,11 @@ int main(int argc, char** argv) {
   if (std::ifstream("sdmc:/switch/pc2nx_gta4/telemetry.flag").good()) {
     frame_trace = "sdmc:/switch/pc2nx_gta4/frames.csv";
   }
+#if defined(PC2NX_PGO_GEN)
+  pc_profile = true;
+#else
   pc_profile = std::ifstream("sdmc:/switch/pc2nx_gta4/pc_profile.flag").good();
+#endif
   command_stream = !std::ifstream("sdmc:/switch/pc2nx_gta4/no_d3d9_cs.flag").good();
 #endif
 
@@ -534,10 +548,6 @@ int main(int argc, char** argv) {
       }
     }
   }
-  std::fprintf(stderr, "[pc2nx_gta4] cmdline=%s\n", cmdline.c_str());
-  rt.SetCommandLine(cmdline);
-  rt.Windows().SetHeadless(headless);
-
   pc2nx::win32::GlobalQuickMenu().LoadConfig(
 #if defined(__SWITCH__)
       "sdmc:/switch/pc2nx_gta4/pc2nx_menu.ini"
@@ -545,8 +555,6 @@ int main(int argc, char** argv) {
       "pc2nx_menu.ini"
 #endif
   );
-#if defined(PC2NX_USE_DEKO3D)
-  (void)headless; (void)command_stream; (void)max_fps;
   const int raw_scale_pct = pc2nx::win32::GlobalQuickMenu().Snapshot().render_scale_pct;
   const int scale_pct = (raw_scale_pct < 100) ? std::max(67, raw_scale_pct) : 100;
   const uint32_t guest_w = (scale_pct < 100)
@@ -555,6 +563,16 @@ int main(int argc, char** argv) {
   const uint32_t guest_h = (scale_pct < 100)
                                ? std::max(480u, (((display_h * static_cast<uint32_t>(scale_pct)) / 100u) + 3u) & ~3u)
                                : display_h;
+  if (scale_pct < 100 && cmdline.find("-width") == std::string::npos &&
+      cmdline.find("-height") == std::string::npos) {
+    cmdline += " -width " + std::to_string(guest_w) + " -height " + std::to_string(guest_h);
+  }
+  std::fprintf(stderr, "[pc2nx_gta4] cmdline=%s\n", cmdline.c_str());
+  rt.SetCommandLine(cmdline);
+  rt.Windows().SetHeadless(headless);
+
+#if defined(PC2NX_USE_DEKO3D)
+  (void)headless; (void)command_stream; (void)max_fps;
   rt.Windows().SetDefaultDisplaySize(guest_w, guest_h);
   pc2nx::d3d9dk::D3D9DekoBridgeConfig dk_cfg{};
   dk_cfg.width = guest_w;
@@ -581,14 +599,6 @@ int main(int argc, char** argv) {
   dcfg.headless = headless;
   dcfg.headless_readback = false;
   dcfg.command_stream = command_stream;
-  const int raw_scale_pct = pc2nx::win32::GlobalQuickMenu().Snapshot().render_scale_pct;
-  const int scale_pct = (raw_scale_pct < 100) ? std::max(67, raw_scale_pct) : 100;
-  const uint32_t guest_w = (scale_pct < 100)
-                               ? std::max(64u, (((display_w * static_cast<uint32_t>(scale_pct)) / 100u) + 3u) & ~3u)
-                               : display_w;
-  const uint32_t guest_h = (scale_pct < 100)
-                               ? std::max(480u, (((display_h * static_cast<uint32_t>(scale_pct)) / 100u) + 3u) & ~3u)
-                               : display_h;
   if (scale_pct >= 50 && scale_pct < 100) {
     std::fprintf(stderr, "[scale_boot] guest=%ux%u (%d%%) display=%ux%u\n",
                  guest_w, guest_h, scale_pct, display_w, display_h);
@@ -822,6 +832,16 @@ int main(int argc, char** argv) {
 #endif
   rt.Shutdown();
 #if defined(__SWITCH__)
+#if defined(PC2NX_PGO_GEN)
+  mkdir("/switch/pc2nx_gta4/pgo", 0755);
+  setenv("GCOV_PREFIX", "/switch/pc2nx_gta4/pgo", 1);
+  setenv("GCOV_PREFIX_STRIP", "4", 1);
+  disp.DumpEdgeRetProfile("/switch/pc2nx_gta4/pgo/edge_ret_profile.tsv");
+  __gcov_dump();
+  std::fprintf(stderr, "[pgo] dumped .gcda + edge_ret_profile.tsv to /switch/pc2nx_gta4/pgo\n");
+  std::fflush(stderr);
+  fsync(STDERR_FILENO);
+#endif
   appletSetCpuBoostMode(ApmCpuBoostMode_Normal);
   std::fprintf(stderr, "[pc2nx_gta4_exit] stage=return0\n");
   std::fflush(nullptr);
